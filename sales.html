@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>売上入力</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>売上入力</h1><nav>
+    <a href="index.html">基本情報</a>
+    <a href="sales.html">売上入力</a>
+    <a href="costs.html">経費入力</a>
+    <a href="summary.html">まとめ</a>
+  </nav></header>
+<main class="card wide">
+  <h2>業種別 売上計画</h2>
+  <p class="note">基本情報で業種を保存すると、売上テンプレートが自動で入ります。販路は直接入力できます。</p>
+
+  <table>
+    <thead><tr><th>販路・販売店</th><th>商品・サービス</th><th>単価</th><th>1日販売数</th><th>日売上</th><th>月売上</th><th>年売上</th><th>売上比率</th><th>削除</th></tr></thead>
+    <tbody id="salesBody"></tbody>
+  </table>
+
+  <button onclick="addSalesRow()">売上行を追加</button>
+  <button onclick="saveSales()">売上を保存</button>
+  <button onclick="resetSalesForIndustry()">売上を業種テンプレートでリセット</button>
+
+  <div class="totalBox">
+    <p>日売上合計：<span id="salesDailyTotal">0</span> 円</p>
+    <p>月売上合計：<span id="salesMonthlyTotal">0</span> 円</p>
+    <p>年売上合計：<span id="salesYearlyTotal">0</span> 円</p>
+  </div>
+</main>
+<script src="tax-data.js"></script><script src="templates.js"></script><script src="script.js"></script>
+</body></html>

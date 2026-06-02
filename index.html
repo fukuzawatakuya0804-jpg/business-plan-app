@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>事業計画書作成アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>事業計画書作成アプリ</h1>
+  <nav>
+    <a href="index.html">基本情報</a>
+    <a href="sales.html">売上入力</a>
+    <a href="costs.html">経費入力</a>
+    <a href="summary.html">まとめ</a>
+  </nav>
+</header>
+
+<main class="card">
+  <h2>基本情報</h2>
+
+  <button onclick="newPlan()">新規作成・入力内容を空にする</button>
+
+  <label>計画名</label>
+  <input id="planName" type="text" placeholder="例：焼肉店 開業計画">
+
+  <label>事業内容</label>
+  <select id="businessType"></select>
+
+  <div id="businessOtherBox" class="hidden">
+    <label>その他の事業内容</label>
+    <input id="businessOther" type="text" placeholder="例：介護サービス業">
+  </div>
+
+  <label>都道府県</label>
+  <select id="prefecture"></select>
+
+  <label>会社名</label>
+  <input id="companyName" type="text" placeholder="例：株式会社〇〇">
+
+  <label>資本金</label>
+  <input class="money" id="capital" type="text" placeholder="例：1,000,000">
+
+  <label>会社登記住所</label>
+  <input id="address" type="text" placeholder="例：福井県〇〇市〇〇">
+
+  <div class="checkbox-row">
+    <input id="careInsurance" type="checkbox">
+    <label for="careInsurance">40歳以上64歳以下の従業員がいるため介護保険料を加算する</label>
+  </div>
+
+  <button onclick="saveBasic()">基本情報を保存</button>
+
+  <div class="info">
+    <p>健康保険料率：<span id="healthRateText">-</span></p>
+    <p>介護保険料率：1.62%</p>
+    <p>厚生年金保険料率：18.30%</p>
+    <p>雇用保険料率：業種ごとに自動反映</p>
+    <p class="note">※社会保険料・法人税は概算です。</p>
+  </div>
+</main>
+
+<script src="tax-data.js"></script>
+<script src="templates.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

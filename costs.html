@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>経費入力</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>経費入力</h1><nav>
+    <a href="index.html">基本情報</a>
+    <a href="sales.html">売上入力</a>
+    <a href="costs.html">経費入力</a>
+    <a href="summary.html">まとめ</a>
+  </nav></header>
+<main class="card wide">
+  <h2>人件費</h2>
+  <table>
+    <thead><tr><th>職種・役職</th><th>人数</th><th>月給</th><th>給与合計/月</th><th>会社負担 社保等/月</th><th>月人件費合計</th><th>削除</th></tr></thead>
+    <tbody id="laborBody"></tbody>
+  </table>
+  <button onclick="addLaborRow()">人件費行を追加</button>
+
+  <h2>業種別 経費入力</h2>
+  <table>
+    <thead><tr><th>経費項目</th><th>固定・変動</th><th>月額</th><th>日額</th><th>年額</th><th>経費比率</th><th>削除</th></tr></thead>
+    <tbody id="costBody"></tbody>
+  </table>
+
+  <button onclick="addCostRow()">経費行を追加</button>
+  <button onclick="saveCosts()">経費を保存</button>
+  <button onclick="resetCostsForIndustry()">経費を業種テンプレートでリセット</button>
+
+  <div class="totalBox">
+    <p>月人件費：<span id="laborMonthlyTotal">0</span> 円</p>
+    <p>月固定費：<span id="fixedMonthlyTotal">0</span> 円</p>
+    <p>月変動費：<span id="variableMonthlyTotal">0</span> 円</p>
+    <p>月経費合計：<span id="allCostMonthlyTotal">0</span> 円</p>
+  </div>
+</main>
+<script src="tax-data.js"></script><script src="templates.js"></script><script src="script.js"></script>
+</body></html>

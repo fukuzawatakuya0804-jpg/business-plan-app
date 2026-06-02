@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>まとめ</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>事業計画まとめ</h1><nav>
+    <a href="index.html">基本情報</a>
+    <a href="sales.html">売上入力</a>
+    <a href="costs.html">経費入力</a>
+    <a href="summary.html">まとめ</a>
+  </nav></header>
+
+<main class="card wide">
+  <h2>会社情報</h2>
+  <p>計画名：<span id="sPlanName"></span></p>
+  <p>事業内容：<span id="sBusinessType"></span></p>
+  <p>都道府県：<span id="sPrefecture"></span></p>
+  <p>会社名：<span id="sCompanyName"></span></p>
+  <p>資本金：<span id="sCapital"></span> 円</p>
+  <p>登記住所：<span id="sAddress"></span></p>
+
+  <hr>
+
+  <h2>収支対比</h2>
+  <table class="summaryTable">
+    <thead><tr><th>期間</th><th>売上</th><th>支出</th><th>差額</th></tr></thead>
+    <tbody>
+      <tr><th>日間</th><td id="sDailySales">0</td><td id="sDailyCost">0</td><td id="sDailyDiff">0</td></tr>
+      <tr><th>月間</th><td id="sMonthlySales">0</td><td id="sMonthlyCost">0</td><td id="sMonthlyDiff">0</td></tr>
+      <tr><th>年間</th><td id="sYearlySales">0</td><td id="sYearlyCost">0</td><td id="sYearlyDiff">0</td></tr>
+    </tbody>
+  </table>
+
+  <h2>損益まとめ</h2>
+  <p>固定費計（月）：<span id="sFixedCost"></span> 円</p>
+  <p>変動経費計（月）：<span id="sVariableCost"></span> 円</p>
+  <p>粗利：<span id="sGrossProfit"></span> 円</p>
+  <p>税引前利益：<span id="sBeforeTax"></span> 円</p>
+  <p>法人税概算：<span id="sCorporateTax"></span> 円</p>
+  <p class="final">最終利益：<span id="sFinalProfit"></span> 円</p>
+
+  <hr>
+
+  <h2>分析</h2>
+  <p>経費率：<span id="sCostRate"></span></p>
+  <p>利益率：<span id="sProfitRate"></span></p>
+  <p>損益分岐点売上（月）：<span id="sBreakEven"></span> 円</p>
+
+  <div class="saveBox">
+    <h2>保存・読み込み</h2>
+    <p class="note">ここで1つの事業計画として保存できます。保存後に読み込むと後から修正できます。</p>
+    <button onclick="savePlanToList()">この計画をアプリ内に保存</button>
+    <button onclick="exportCurrentPlan()">この計画を外部ファイル保存</button>
+    <label class="fileButton">外部ファイルを読み込む<input type="file" accept=".json" onchange="importPlanFile(event)"></label>
+    <button onclick="showSavedPlans()">保存済みデータを表示</button>
+    <div id="savedPlansArea" class="hidden">
+      <table>
+        <thead><tr><th>計画名</th><th>業種</th><th>会社名</th><th>保存日時</th><th>操作</th></tr></thead>
+        <tbody id="plansBody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="tax-data.js"></script><script src="templates.js"></script><script src="script.js"></script>
+</body></html>
